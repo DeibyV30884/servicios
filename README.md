@@ -8,22 +8,24 @@ Estilo: constructivismo (diagonales, bloques, Anton) combinado con rejilla suiza
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173/es/servicios/  y  /services/
+npm run dev          # http://localhost:5173/  y  /en/
 npm run build        # genera dist/
 npm run preview      # sirve dist/ en http://localhost:4173
 node scripts/og.mjs  # regenera las imágenes Open Graph (requiere Chrome)
 ```
 
-## Estructura de `dist/` (misma convención de tu portafolio)
+## Publicación
 
-| Idioma | Ruta |
-|---|---|
-| Español | `dist/es/servicios/index.html` → `https://deibyvargaschaves.com/es/servicios/` |
-| Inglés | `dist/services/index.html` → `https://deibyvargaschaves.com/services/` |
-| Casos (ES) | `/es/servicios/casos/coraje-esperanza/`, `citas-medicas/`, `entregas/` |
-| Casos (EN) | `/services/cases/coraje-esperanza/`, `medical-appointments/`, `delivery-platform/` |
+Proyecto independiente del portafolio, en su propio subdominio: **https://servicios.deibyvargaschaves.com/** (repo propio en GitHub Pages; cada `git push` a `main` construye y despliega con `.github/workflows/pages.yml`). El subdominio se configura con `public/CNAME` y un registro DNS `CNAME servicios → deibyv30884.github.io`.
 
-Además: `dist/assets/` (CSS, JS y fuentes con nombre único), `servicios-favicon.svg`, `servicios-og-es.png`, `servicios-og-en.png` y `logo-coraje-esperanza.webp`. Ningún archivo choca con los del portafolio (`favicon.svg`, `robots.txt`, `assets/` existentes). Puedes copiar el contenido de `dist/` encima del repositorio del portafolio. Rutas y URLs se cambian en `src/shared.js` (`site.paths`, `site.origin`).
+| Página | Español | Inglés |
+|---|---|---|
+| Landing | `/` | `/en/` |
+| Coraje y Esperanza | `/casos/coraje-esperanza/` | `/en/cases/coraje-esperanza/` |
+| Citas médicas | `/casos/citas-medicas/` | `/en/cases/medical-appointments/` |
+| Entregas | `/casos/entregas/` | `/en/cases/delivery-platform/` |
+
+Videos y logos están en `public/` (sin depender del portafolio). Para cambiar de dominio o subcarpeta: `src/shared.js` (`site.origin`, `site.paths`) y `public/CNAME`.
 
 ## Cómo editar
 
@@ -37,7 +39,7 @@ Además: `dist/assets/` (CSS, JS y fuentes con nombre único), `servicios-favico
 | Mensajes de WhatsApp por sección | `whatsapp.messages` en cada archivo de contenido |
 | Tarjetas de casos y otros desarrollos | `work` en cada archivo de contenido |
 | Páginas de caso (reto, solución, resultado, beneficios, mensaje de WhatsApp) | `cases` en cada archivo de contenido |
-| Slugs y videos de los casos | `src/shared.js` → `caseSlugs`, `media` (los videos se muestran desde `/assets/` del portafolio; no se enlaza a sus páginas) |
+| Slugs y videos de los casos | `src/shared.js` → `caseSlugs`, `media` (archivos en `public/media/`) |
 | Test "¿Necesitas un sistema?" | `quiz` en cada archivo de contenido |
 
 Después de editar corre `npm run build`. Estilos en `src/style.css` (colores en `:root` y `[data-theme='dark']`), interacciones en `src/main.js`, HTML generado desde `src/render.js`.
