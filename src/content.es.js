@@ -270,6 +270,78 @@ export const es = {
     ]
   },
 
+  privacy: {
+    "title": "Política de privacidad y cookies",
+    "seo": "Qué datos recoge esta página, qué guarda en tu navegador y cómo ejercer tus derechos. Sin cookies de seguimiento ni publicidad.",
+    "updated": "Actualizada el 10 de diciembre de 2026",
+    "back": "← Volver al inicio",
+    "sections": [
+      {
+        "h": "Quién es el responsable",
+        "p": [
+          "Deiby Vargas Chaves, Zaragoza, Palmares, Alajuela, Costa Rica. Contacto para temas de privacidad: deibyvargaschaves@gmail.com."
+        ]
+      },
+      {
+        "h": "Cookies",
+        "p": [
+          "Esta página no usa cookies, ni propias ni de terceros. Tampoco usa analítica, publicidad ni herramientas de seguimiento."
+        ]
+      },
+      {
+        "h": "Lo que se guarda en tu navegador",
+        "p": [
+          "Para recordar tus preferencias se usa el almacenamiento local de tu navegador (no es una cookie y no sale de tu dispositivo):"
+        ],
+        "list": [
+          "theme: si prefieres el modo claro u oscuro.",
+          "cookie-notice: que ya viste el aviso de esta página."
+        ],
+        "after": "Puedes borrarlo cuando quieras limpiando los datos del sitio en tu navegador."
+      },
+      {
+        "h": "Datos personales que recibo",
+        "p": [
+          "Esta página no tiene formularios, cuentas ni registro. Solo recibo datos si tú me escribes:"
+        ],
+        "list": [
+          "Por WhatsApp o por correo: tu nombre, tu número o correo y lo que me cuentes, para responderte y, si lo pides, preparar un diagnóstico o una cotización.",
+          "La calculadora y el cuestionario funcionan en tu navegador: los números que escribes no se envían ni se guardan. Solo viajan en el mensaje si tú pulsas el botón de WhatsApp."
+        ],
+        "after": "No vendo ni comparto tus datos. Los conservo mientras dure la conversación o la relación comercial y el tiempo que exija la ley."
+      },
+      {
+        "h": "Servicios de terceros",
+        "list": [
+          "Alojamiento: la página se sirve desde GitHub Pages, que puede registrar datos técnicos de la visita, como la dirección IP.",
+          "WhatsApp (Meta), LinkedIn y Google Maps: solo se abren si pulsas sus enlaces, y cada uno tiene su propia política de privacidad.",
+          "Los videos de los casos se cargan únicamente cuando pulsas reproducir."
+        ]
+      },
+      {
+        "h": "Tus derechos",
+        "p": [
+          "Según la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales, puedes pedir acceso, rectificación o eliminación de tus datos escribiendo a deibyvargaschaves@gmail.com. Si consideras que tus derechos no se respetaron, puedes acudir a la Agencia de Protección de Datos de los Habitantes (PRODHAB)."
+        ],
+        "link": {
+          "l": "Sitio de la PRODHAB",
+          "h": "https://www.prodhab.go.cr"
+        }
+      },
+      {
+        "h": "Cambios",
+        "p": [
+          "Si esta página empieza a usar cookies o herramientas de medición, se actualizará esta política y se pedirá tu consentimiento antes de activarlas."
+        ]
+      }
+    ]
+  },
+  cookie: {
+    "text": "Esta página no usa cookies de seguimiento ni publicidad. Solo guarda en tu navegador tu preferencia de modo claro u oscuro.",
+    "ok": "Entendido",
+    "more": "Política de privacidad",
+    "label": "Aviso de cookies"
+  },
   calc: {
     "title": "¿Cuánto pagas de más al año por lo manual?",
     "lead": "Pon tus números y mira cuánto cuesta hoy el trabajo manual y cuánto podrías recuperar. Es una estimación; el diagnóstico la reemplaza por las horas reales de tu empresa.",
@@ -344,10 +416,10 @@ export const es = {
       },
       {
         "t": "Agencia o programador por proyecto",
-        "big": "₡0.5 a ₡25+ millones",
-        "sub": "pago único, según el alcance",
-        "extra": "tarifas de US$ 25 a 99 por hora",
-        "d": "Las firmas de Costa Rica listadas publican tarifas de US$ 25–49 y US$ 50–99 por hora (las grandes, más). Los mínimos por proyecto van de US$ 1,000 a más de US$ 50,000.",
+        "big": "₡1.5 a ₡7 millones",
+        "sub": "pago único, para un sistema pequeño",
+        "extra": "≈ 120 a 300 horas × US$ 25–49 por hora (estimado nuestro)",
+        "d": "Las firmas de Costa Rica listadas publican tarifas de US$ 25–49 por hora, y de US$ 50–99 las más grandes. Un sistema interno pequeño puede llevar unos cientos de horas (estimado nuestro); el costo real depende del alcance.",
         "links": [
           {
             "l": "Directorio de firmas en Costa Rica (Clutch)",

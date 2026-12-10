@@ -216,3 +216,15 @@ if (calc) {
   calc.addEventListener('input', update);
   calc.addEventListener('submit', (e) => e.preventDefault());
 }
+
+/* ---- 9. Aviso de cookies: informativo (el sitio no usa cookies); se recuerda al aceptarlo ---- */
+const cookie = $('#cookie');
+if (cookie) {
+  let seen = false;
+  try { seen = localStorage.getItem('cookie-notice') === '1'; } catch (e) { /* sin almacenamiento */ }
+  if (!seen) cookie.hidden = false;
+  $('#cookie-ok').addEventListener('click', () => {
+    cookie.hidden = true;
+    try { localStorage.setItem('cookie-notice', '1'); } catch (e) { /* sin almacenamiento */ }
+  });
+}

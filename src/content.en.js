@@ -269,6 +269,78 @@ export const en = {
     ]
   },
 
+  privacy: {
+    "title": "Privacy and cookie policy",
+    "seo": "What data this page collects, what it stores in your browser and how to exercise your rights. No tracking or advertising cookies.",
+    "updated": "Updated December 10, 2026",
+    "back": "← Back to home",
+    "sections": [
+      {
+        "h": "Who is responsible",
+        "p": [
+          "Deiby Vargas Chaves, Zaragoza, Palmares, Alajuela, Costa Rica. Privacy contact: deibyvargaschaves@gmail.com."
+        ]
+      },
+      {
+        "h": "Cookies",
+        "p": [
+          "This page does not use cookies, neither its own nor third-party. It also uses no analytics, advertising or tracking tools."
+        ]
+      },
+      {
+        "h": "What is stored in your browser",
+        "p": [
+          "To remember your preferences, your browser's local storage is used (it is not a cookie and never leaves your device):"
+        ],
+        "list": [
+          "theme: whether you prefer light or dark mode.",
+          "cookie-notice: that you already saw this page's notice."
+        ],
+        "after": "You can delete it at any time by clearing the site's data in your browser."
+      },
+      {
+        "h": "Personal data I receive",
+        "p": [
+          "This page has no forms, accounts or sign-up. I only receive data if you write to me:"
+        ],
+        "list": [
+          "By WhatsApp or email: your name, your number or email and whatever you tell me, to reply and, if you ask, prepare a diagnostic or a quote.",
+          "The calculator and the quiz run in your browser: the numbers you type are not sent or stored. They only travel in the message if you press the WhatsApp button."
+        ],
+        "after": "I do not sell or share your data. I keep it for as long as the conversation or the business relationship lasts and for as long as the law requires."
+      },
+      {
+        "h": "Third-party services",
+        "list": [
+          "Hosting: the page is served from GitHub Pages, which may log technical data about the visit, such as the IP address.",
+          "WhatsApp (Meta), LinkedIn and Google Maps: they only open if you press their links, and each has its own privacy policy.",
+          "Case videos load only when you press play."
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "Under Costa Rica's Law 8968 on the Protection of Individuals regarding the Processing of their Personal Data, you can ask for access, correction or deletion of your data by writing to deibyvargaschaves@gmail.com. If you believe your rights were not respected, you can go to the Data Protection Agency (PRODHAB)."
+        ],
+        "link": {
+          "l": "PRODHAB website",
+          "h": "https://www.prodhab.go.cr"
+        }
+      },
+      {
+        "h": "Changes",
+        "p": [
+          "If this page starts using cookies or measurement tools, this policy will be updated and your consent will be requested before they are turned on."
+        ]
+      }
+    ]
+  },
+  cookie: {
+    "text": "This page uses no tracking or advertising cookies. It only stores your light or dark mode preference in your browser.",
+    "ok": "Got it",
+    "more": "Privacy policy",
+    "label": "Cookie notice"
+  },
   calc: {
     "title": "How much extra do you pay each year for manual work?",
     "lead": "Enter your numbers to see what manual work costs today and how much you could recover. It is an estimate; the diagnostic replaces it with your company's real hours.",
@@ -343,10 +415,10 @@ export const en = {
       },
       {
         "t": "Agency or freelance developer per project",
-        "big": "₡0.5 to ₡25+ million",
-        "sub": "one-time, depending on scope",
-        "extra": "rates of US$ 25 to 99 per hour",
-        "d": "Listed Costa Rican firms publish rates of US$ 25–49 and US$ 50–99 per hour (larger ones charge more). Project minimums run from US$ 1,000 to over US$ 50,000.",
+        "big": "₡1.5 to ₡7 million",
+        "sub": "one-time, for a small system",
+        "extra": "≈ 120 to 300 hours × US$ 25–49 per hour (our estimate)",
+        "d": "Listed Costa Rican firms publish rates of US$ 25–49 per hour, and US$ 50–99 for the larger ones. A small internal system can take a few hundred hours (our estimate); the real cost depends on scope.",
         "links": [
           {
             "l": "Directory of firms in Costa Rica (Clutch)",

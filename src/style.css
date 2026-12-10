@@ -475,3 +475,18 @@ main { overflow-x: clip; }
 .cmp-example { background: var(--paper2); border-left: 8px solid var(--accent); padding: 14px 16px; margin: 6px 0 4px; font-size: 0.95rem; }
 
 .calc-out .out-sub { display: block; }
+
+/* ---------- Aviso de cookies y página legal ---------- */
+.cookie { position: fixed; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 60; background: var(--block); color: var(--on-block); border: 3px solid var(--on-block); padding: 14px 16px; display: grid; gap: 12px; font-size: 0.95rem; line-height: 1.4; max-width: 560px; }
+.cookie[hidden] { display: none; }
+.cookie a { text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+.cookie button { font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; background: var(--accent); color: #fff; cursor: pointer; justify-self: start; }
+.cookie button:focus-visible, .cookie a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (min-width: 900px) { .cookie { left: 24px; right: auto; } }
+.legal { padding: 110px 0 60px; background: var(--paper); }
+.legal .wrap { max-width: 760px; }
+.legal h1 { font-size: clamp(2.4rem, 9vw, 4rem); margin: 14px 0 6px; }
+.legal-sec { margin-top: 34px; border-top: 4px solid var(--black); padding-top: 14px; }
+.legal-sec h2 { font-weight: 700; font-size: 1.4rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+.legal-sec p, .legal-sec li { line-height: 1.6; margin-top: 8px; }
+.legal-sec ul { padding-left: 20px; list-style: square; }

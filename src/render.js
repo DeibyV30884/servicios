@@ -1,4 +1,4 @@
-import { caseDirs, caseSlugs, media } from './shared.js';
+import { caseDirs, caseSlugs, media, legalDirs } from './shared.js';
 
 // Convierte el contenido (src/content.*.js + src/shared.js) en HTML estático al construir.
 
@@ -32,6 +32,11 @@ export function pageUrls(c, caseId) {
     const root = L === 'es' ? '../../' : '../';
     return { self: origin + paths[L], alt: origin + paths[other], altLang: other, root, altHref: root + paths[other], back: '' };
   }
+  if (caseId === 'privacy') {
+    const r = L === 'es' ? '../../../' : '../../';
+    const t = (lang) => `${paths[lang]}${legalDirs[lang]}/`;
+    return { self: origin + t(L), alt: origin + t(other), altLang: other, root: r, altHref: r + t(other), back: '../' };
+  }
   const root = L === 'es' ? '../../../../' : '../../../';
   const tail = (lang) => `${paths[lang]}${caseDirs[lang]}/${caseSlugs[caseId][lang]}/`;
   return { self: origin + tail(L), alt: origin + tail(other), altLang: other, root, altHref: root + tail(other), back: '../../' };
@@ -42,6 +47,12 @@ const caseHref = (c, id) => `${caseDirs[c.lang]}/${caseSlugs[id][c.lang]}/`;
 const money = (n) => '₡' + Math.round(n).toLocaleString('en-US');
 const hrs = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US');
 const CALC_DEF = { people: 5, hours: 9, cut: 50, rate: 2800, weeks: 48 };
+
+const cookieNotice = (c, privHref) => `
+<div class="cookie" id="cookie" role="region" aria-label="${esc(c.cookie.label)}" hidden>
+  <p>${esc(c.cookie.text)} <a href="${privHref}">${esc(c.cookie.more)}</a></p>
+  <button type="button" id="cookie-ok">${esc(c.cookie.ok)}</button>
+</div>`;
 
 export function renderPage(c) {
   const u = pageUrls(c);
@@ -148,7 +159,8 @@ export function renderPage(c) {
   const footerLinks = [
     `<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`,
     `<a href="${esc(s.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
-    `<a href="${esc(s.portfolio)}${c.lang === 'es' ? '/es/' : '/'}">deibyvargaschaves.com</a>`
+    `<a href="${esc(s.portfolio)}${c.lang === 'es' ? '/es/' : '/'}">deibyvargaschaves.com</a>`,
+    `<a href="${legalDirs[c.lang]}/">${esc(c.cookie.more)}</a>`
   ]
     .map((l) => `<li>${l}</li>`)
     .join('');
@@ -347,10 +359,45 @@ export function renderPage(c) {
     <p class="small">© ${s.year} ${esc(s.name)}</p>
   </div>
 </footer>
+${cookieNotice(c, legalDirs[c.lang] + '/')}
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <a class="btn" href="${wa('barra')}" target="_blank" rel="noopener" data-wa="barra" tabindex="-1">${WA_ICON}<span>${esc(c.stickyCta)}</span></a>
 </div>`;
+}
+
+export function renderPrivacy(c) {
+  const u = pageUrls(c, 'privacy');
+  const P = c.privacy;
+  const secs = P.sections
+    .map(
+      (x) => `<section class="legal-sec"><h2>${esc(x.h)}</h2>${(x.p || []).map((t) => `<p>${esc(t)}</p>`).join('')}${x.list ? `<ul>${x.list.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}${x.after ? `<p>${esc(x.after)}</p>` : ''}${x.link ? `<p><a class="link" href="${esc(x.link.h)}" target="_blank" rel="noopener">${esc(x.link.l)}</a></p>` : ''}</section>`
+    )
+    .join('');
+  return `
+<header class="top">
+  <a class="brand" href="${u.back}" aria-label="${esc(c.ui.home)}"><span class="brand-sq" aria-hidden="true"></span>Deiby Vargas</a>
+  <div class="top-tools">
+    <a class="tool" href="${u.altHref}" hreflang="${u.altLang}" lang="${u.altLang}" aria-label="${esc(c.ui.langShort)} · ${esc(c.ui.langName)}">${esc(c.ui.langShort)}</a>
+    <button class="tool" id="theme" type="button" aria-pressed="false" data-to-dark="${esc(c.ui.themeToDark)}" data-to-light="${esc(c.ui.themeToLight)}" aria-label="${esc(c.ui.themeToDark)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+<main id="inicio" class="legal">
+  <div class="wrap">
+    <a class="link back" href="${u.back}">${esc(P.back)}</a>
+    <h1>${esc(P.title)}</h1>
+    <p class="small">${esc(P.updated)}</p>
+    ${secs}
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>${esc(c.site.name)}</b><br><a href="${esc(c.site.map)}" target="_blank" rel="noopener">${esc(c.site.place)}, Costa Rica</a></p>
+    <ul><li><a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a></li></ul>
+    <p class="small">© ${c.site.year} ${esc(c.site.name)}</p>
+  </div>
+</footer>
+${cookieNotice(c, '')}`;
 }
 
 function caseMeta(c, id) {
@@ -465,10 +512,11 @@ export function renderCase(c, id) {
 <footer class="foot">
   <div class="wrap">
     <p><b>${esc(c.site.name)}</b><br><a href="${esc(c.site.map)}" target="_blank" rel="noopener">${esc(c.site.place)}, Costa Rica</a></p>
-    <ul><li><a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a></li><li><a href="${esc(c.site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+    <ul><li><a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a></li><li><a href="${esc(c.site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="../../${legalDirs[c.lang]}/">${esc(c.cookie.more)}</a></li></ul>
     <p class="small">© ${c.site.year} ${esc(c.site.name)}</p>
   </div>
 </footer>
+${cookieNotice(c, '../../' + legalDirs[c.lang] + '/')}
 
 <div class="sticky" id="sticky" aria-hidden="true">
   <a class="btn" href="${waUrl(K.msg)}" target="_blank" rel="noopener" data-wa="caso-${id}-barra" tabindex="-1">${WA_ICON}<span>${esc(c.stickyCta)}</span></a>

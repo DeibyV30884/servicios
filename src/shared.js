@@ -33,3 +33,6 @@ export const media = {
   entregas: { video: 'entregas-demo.mp4', poster: 'entregas-poster.jpg' }
 };
 
+
+// Página de privacidad y cookies
+export const legalDirs = { es: 'privacidad', en: 'privacy' };
