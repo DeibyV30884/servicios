@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://servicios.deibyvargaschaves.com/sitemap.xml
