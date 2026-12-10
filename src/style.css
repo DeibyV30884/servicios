@@ -461,3 +461,17 @@ main { overflow-x: clip; }
 
 .fld { align-content: start; }
 .calc-grid { align-items: start; }
+
+/* Números grandes para comparar */
+.calc-out .out-total b { font-size: 2.2rem; color: #cfcfcf; }
+.calc-out .out-main b { font-size: clamp(3rem, 12vw, 4.4rem); color: #ff7a82; }
+.calc-out .out-sub { font-size: 1rem; }
+.calc-out .out-sub b { font-size: 1.5rem; color: var(--on-block); }
+.calc-out p span { flex: 1 1 14ch; font-weight: 700; }
+.cmp-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 6px 0 2px; }
+.cmp-big b { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 9vw, 3rem); line-height: 1; color: var(--accent-ink); text-transform: uppercase; }
+.cmp-big span { font-weight: 700; }
+.cmp-extra { font-weight: 700; margin-bottom: 6px; }
+.cmp-example { background: var(--paper2); border-left: 8px solid var(--accent); padding: 14px 16px; margin: 6px 0 4px; font-size: 0.95rem; }
+
+.calc-out .out-sub { display: block; }

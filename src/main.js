@@ -193,22 +193,24 @@ if (calc) {
     return Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : fallback;
   };
   const fmtH = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US');
-  const fmtD = (n) => '$' + Math.round(n).toLocaleString('en-US');
+  const fmtD = (n) => '₡' + Math.round(n).toLocaleString('en-US');
   const update = () => {
     const people = num('people', 1, 500, 5);
     const hours = num('hours', 0.5, 40, 9);
-    const rate = num('rate', 1, 200, 7);
+    const rate = num('rate', 100, 50000, 2800);
     const cut = parseFloat((calc.querySelector('input[name=cut]:checked') || {}).value) || 50;
     const week = people * hours * (cut / 100);
     const year = week * Number(calc.dataset.weeks);
     $('#o-week').textContent = fmtH(week);
     $('#o-year').textContent = fmtH(year);
     $('#o-value').textContent = fmtD(year * rate);
+    $('#o-total').textContent = fmtD(people * hours * Number(calc.dataset.weeks) * rate);
     const msg = calc.dataset.msg
       .replace('{people}', people)
       .replace('{hours}', hours)
       .replace('{year}', fmtH(year))
-      .replace('{value}', fmtD(year * rate));
+      .replace('{value}', fmtD(year * rate))
+      .replace('{total}', fmtD(people * hours * Number(calc.dataset.weeks) * rate));
     $('#calc-cta').href = calc.dataset.base + encodeURIComponent(msg);
   };
   calc.addEventListener('input', update);

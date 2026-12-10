@@ -31,7 +31,7 @@ export const es = {
       precios: 'Hola Deiby, vi tus precios y quiero conversar sobre el diagnóstico.',
       faq: 'Hola Deiby, leí las preguntas frecuentes y tengo una consulta antes de agendar un diagnóstico.',
       casos: 'Hola Deiby, vi tus desarrollos y quiero algo parecido para mi empresa.',
-      calc: "Hola Deiby, usé tu calculadora: somos {people} personas con {hours} h por semana de trabajo manual y el estimado es de {year} horas al año (≈ {value}). Quiero un diagnóstico para medirlo con datos reales.",
+      calc: "Hola Deiby, usé tu calculadora: somos {people} personas con {hours} h por semana de trabajo manual. Hoy pagamos ≈ {total} al año en eso y podríamos recuperar ≈ {value} ({year} horas). Quiero un diagnóstico para medirlo con datos reales.",
       comparar: "Hola Deiby, vi la comparación de costos de tu página y quiero que me cotices mi caso.",
       cierre: 'Hola Deiby, llegué al final de tu página y quiero empezar por entender mi operación con un diagnóstico.'
     }
@@ -271,8 +271,8 @@ export const es = {
   },
 
   calc: {
-    "title": "¿Cuánto tiempo se te va en lo manual?",
-    "lead": "Pon tus números y mira una estimación. El diagnóstico la reemplaza por las horas reales de tu empresa.",
+    "title": "¿Cuánto pagas de más al año por lo manual?",
+    "lead": "Pon tus números y mira cuánto cuesta hoy el trabajo manual y cuánto podrías recuperar. Es una estimación; el diagnóstico la reemplaza por las horas reales de tu empresa.",
     "people": "Personas que trabajan en estos procesos",
     "hours": "Horas por semana en tareas manuales, por persona",
     "hoursHint": "Digitar datos de nuevo, armar reportes, corregir errores, buscar archivos, preguntar el estado de las cosas. Referencia: 9 horas.",
@@ -294,22 +294,26 @@ export const es = {
         "s": "65 %"
       }
     ],
-    "rate": "Costo por hora de tu equipo (US$)",
-    "rateHint": "Ajústalo a tu caso. Referencia: un puesto calificado de salario mínimo cuesta ≈ ₡2,800 por hora con cargas sociales.",
-    "week": "horas por semana",
-    "year": "horas al año",
-    "value": "al año en tiempo de tu equipo",
+    "rate": "Costo por hora de tu equipo (₡)",
+    "rateHint": "Referencia: un puesto calificado de salario mínimo cuesta ≈ ₡2,800 por hora con cargas sociales. Si tu equipo gana más, súbelo.",
+    "total": "pagas hoy al año en trabajo manual",
+    "value": "de más al año podrías recuperar",
+    "hoursOut": "horas al año recuperadas",
+    "weekOut": "por semana",
     "note": "Estimación ilustrativa con 48 semanas al año. No es una garantía ni un resultado medido: cambia en cada empresa, y por eso se empieza con un diagnóstico.",
     "cta": "Quiero medirlo con datos reales"
   },
   compare: {
     "title": "Cuánto suele costar cada camino",
-    "lead": "Referencias públicas de Costa Rica y de plataformas conocidas, reunidas aquí para que no tengas que buscarlas por todos lados. Revisadas en diciembre de 2026; confírmalas en cada enlace, los precios cambian.",
+    "lead": "Referencias públicas de Costa Rica y de plataformas conocidas, reunidas aquí para que no tengas que buscarlas por todos lados. Todas usan el mismo ejemplo para que puedas comparar.",
+    "example": "Ejemplo: un equipo de 5 personas que dedica 9 horas a la semana a tareas manuales (2,160 horas al año). Conversión de referencia: ₡500 por US$ 1, aproximada. Revisado en diciembre de 2026; los precios cambian, confírmalos en cada enlace.",
     "rows": [
       {
         "t": "Seguir con Excel y trabajo manual",
-        "range": "≈ ₡2,800 por hora de trabajo",
-        "d": "No llega en una factura, pero se paga todos los meses en horas. Es el costo de un puesto calificado de salario mínimo más las cargas del patrono (26.83 %), sobre unas 190 horas al mes (cálculo propio).",
+        "big": "₡6.0 millones",
+        "sub": "al año en horas manuales",
+        "extra": "2,160 horas × ₡2,800 por hora",
+        "d": "No llega en una factura, pero se paga todos los meses. ₡2,800 es lo que cuesta una hora de un puesto calificado de salario mínimo con cargas patronales (26.83 %), sobre unas 190 horas al mes (cálculo propio).",
         "links": [
           {
             "l": "Salario mínimo 2026",
@@ -323,57 +327,31 @@ export const es = {
       },
       {
         "t": "Contratar un programador a tiempo completo",
-        "range": "≈ ₡3.7 millones al mes",
-        "d": "Salario promedio de un desarrollador de ₡2.9 a ₡3 millones, más 26.83 % de cargas. Es una persona, con tiempo de búsqueda y de aprendizaje de tu operación.",
+        "big": "₡19.2 millones",
+        "sub": "al año",
+        "extra": "≈ ₡1.6 millones al mes con cargas",
+        "d": "Un desarrollador de nivel medio gana de US$ 2,000 a 2,500 al mes; con 26.83 % de cargas ronda ₡1.6 millones. Es una sola persona, con tiempo de búsqueda y de aprender tu operación.",
         "links": [
           {
-            "l": "Salario de desarrollador (ERI)",
-            "h": "https://www.erieri.com/salary/job/development-engineer-software/costa-rica"
+            "l": "Salarios de desarrolladores (Talently)",
+            "h": "https://talently.tech/herramientas/costa-rica/salario"
           },
           {
-            "l": "Salario de desarrollador (Salary Expert)",
-            "h": "https://www.salaryexpert.com/salary/job/applications-developer/costa-rica"
+            "l": "Cargas patronales 2026 (EY)",
+            "h": "https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261"
           }
         ]
       },
       {
         "t": "Agencia o programador por proyecto",
-        "range": "US$ 25 a 99 por hora",
-        "d": "Las firmas de Costa Rica listadas publican tarifas de US$ 25–49 y US$ 50–99 por hora (las más grandes, más). Los mínimos por proyecto van desde US$ 1,000 hasta más de US$ 50,000.",
+        "big": "₡0.5 a ₡25+ millones",
+        "sub": "pago único, según el alcance",
+        "extra": "tarifas de US$ 25 a 99 por hora",
+        "d": "Las firmas de Costa Rica listadas publican tarifas de US$ 25–49 y US$ 50–99 por hora (las grandes, más). Los mínimos por proyecto van de US$ 1,000 a más de US$ 50,000.",
         "links": [
           {
             "l": "Directorio de firmas en Costa Rica (Clutch)",
             "h": "https://clutch.co/cr/developers"
-          }
-        ]
-      },
-      {
-        "t": "ERP listo para usar (Odoo)",
-        "range": "desde US$ 24.90 por usuario al mes",
-        "d": "La licencia crece con cada persona que lo usa. Los socios cobran la implementación aparte, con paquetes de US$ 5,000 a más de US$ 50,000 según el tamaño.",
-        "links": [
-          {
-            "l": "Precios de Odoo",
-            "h": "https://www.odoo.com/es_419/pricing"
-          },
-          {
-            "l": "Costo de implementación (Ecosire)",
-            "h": "https://ecosire.com/es/blog/odoo-implementation-cost-breakdown-2026"
-          }
-        ]
-      },
-      {
-        "t": "Plataformas de bajo código (Zoho Creator, Airtable, monday)",
-        "range": "US$ 8 a 24 por usuario al mes",
-        "d": "Entrada barata, pero adaptas tu proceso a la herramienta y pagas por cada usuario. Los precios varían según la fuente y el plan.",
-        "links": [
-          {
-            "l": "Zoho Creator vs Airtable (G2)",
-            "h": "https://www.g2.com/compare/airtable-vs-zoho-creator"
-          },
-          {
-            "l": "Zoho Creator vs monday.com (Capterra)",
-            "h": "https://www.capterra.com/compare/147657-211755/monday-com-vs-Zoho-Creator"
           }
         ]
       }

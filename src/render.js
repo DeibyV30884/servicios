@@ -39,9 +39,9 @@ export function pageUrls(c, caseId) {
 
 const caseHref = (c, id) => `${caseDirs[c.lang]}/${caseSlugs[id][c.lang]}/`;
 
-const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const money = (n) => '₡' + Math.round(n).toLocaleString('en-US');
 const hrs = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US');
-const CALC_DEF = { people: 5, hours: 9, cut: 50, rate: 7, weeks: 48 };
+const CALC_DEF = { people: 5, hours: 9, cut: 50, rate: 2800, weeks: 48 };
 
 export function renderPage(c) {
   const u = pageUrls(c);
@@ -113,14 +113,15 @@ export function renderPage(c) {
   const D = CALC_DEF;
   const wkSaved = D.people * D.hours * (D.cut / 100);
   const yrSaved = wkSaved * D.weeks;
+  const yrTotal = D.people * D.hours * D.weeks;
   const calcMsg = (c.whatsapp.messages.calc || '')
-    .replace('{people}', D.people).replace('{hours}', D.hours).replace('{year}', hrs(yrSaved)).replace('{value}', money(yrSaved * D.rate));
+    .replace('{people}', D.people).replace('{hours}', D.hours).replace('{year}', hrs(yrSaved)).replace('{value}', money(yrSaved * D.rate)).replace('{total}', money(yrTotal * D.rate));
   const cutOpts = K.cutOpts
     .map((o) => `<label class="opt"><input type="radio" name="cut" value="${o.v}"${o.v === D.cut ? ' checked' : ''}><span><b>${esc(o.t)}</b> ${esc(o.s)}</span></label>`)
     .join('');
   const cmpRows = c.compare.rows
     .map(
-      (r, i) => `<li data-r="side" style="--i:${i}"><h3>${esc(r.t)}</h3><p class="cmp-range">${esc(r.range)}</p><p>${esc(r.d)}</p><p class="cmp-links">${r.links
+      (r, i) => `<li data-r="side" style="--i:${i}"><h3>${esc(r.t)}</h3><p class="cmp-big"><b>${esc(r.big)}</b> <span>${esc(r.sub)}</span></p>${r.extra ? `<p class="cmp-extra">${esc(r.extra)}</p>` : ''}<p>${esc(r.d)}</p><p class="cmp-links">${r.links
         .map((l) => `<a class="link" href="${esc(l.h)}" target="_blank" rel="noopener">${esc(l.l)}</a>`)
         .join('')}</p></li>`
     )
@@ -273,13 +274,13 @@ export function renderPage(c) {
         <div class="calc-grid">
           <label class="fld"><span>${esc(K.people)}</span><input name="people" type="number" inputmode="numeric" min="1" max="500" value="${D.people}"></label>
           <label class="fld"><span>${esc(K.hours)}</span><input name="hours" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" value="${D.hours}"><small>${esc(K.hoursHint)}</small></label>
-          <label class="fld"><span>${esc(K.rate)}</span><input name="rate" type="number" inputmode="decimal" min="1" max="200" step="0.5" value="${D.rate}"><small>${esc(K.rateHint)}</small></label>
+          <label class="fld"><span>${esc(K.rate)}</span><input name="rate" type="number" inputmode="decimal" min="100" max="50000" step="100" value="${D.rate}"><small>${esc(K.rateHint)}</small></label>
           <fieldset class="fld"><legend>${esc(K.cut)}</legend><div class="opts">${cutOpts}</div></fieldset>
         </div>
         <div class="calc-out" role="group" aria-live="polite">
-          <p><b id="o-week">${hrs(wkSaved)}</b> ${esc(K.week)}</p>
-          <p><b id="o-year">${hrs(yrSaved)}</b> ${esc(K.year)}</p>
-          <p><b id="o-value">${money(yrSaved * D.rate)}</b> ${esc(K.value)}</p>
+          <p class="out-total"><b id="o-total">${money(yrTotal * D.rate)}</b> <span>${esc(K.total)}</span></p>
+          <p class="out-main"><b id="o-value">${money(yrSaved * D.rate)}</b> <span>${esc(K.value)}</span></p>
+          <p class="out-sub"><b id="o-year">${hrs(yrSaved)}</b> ${esc(K.hoursOut)} (<b id="o-week">${hrs(wkSaved)}</b> ${esc(K.weekOut)})</p>
         </div>
         <p class="small">${esc(K.note)}</p>
         <a id="calc-cta" class="btn btn-red" href="${c.whatsapp.base}${encodeURIComponent(calcMsg)}" target="_blank" rel="noopener" data-wa="calculo">${WA_ICON}<span>${esc(K.cta)}</span></a>
@@ -292,6 +293,7 @@ export function renderPage(c) {
       <h2 id="t-cmp" class="h2">${esc(c.compare.title)}</h2>
       <div>
         <p class="lead">${esc(c.compare.lead)}</p>
+        <p class="cmp-example">${esc(c.compare.example)}</p>
         <ul class="rows rows-red cmp">${cmpRows}</ul>
         <div class="midcta" data-r="side">${btn('comparar', c.compare.cta, 'btn-red')}</div>
       </div>

@@ -30,7 +30,7 @@ export const en = {
       precios: 'Hi Deiby, I saw your pricing and I want to talk about the diagnostic.',
       faq: 'Hi Deiby, I read the FAQ and I have a question before booking a diagnostic.',
       casos: 'Hi Deiby, I saw your work and I want something similar for my company.',
-      calc: "Hi Deiby, I used your calculator: we are {people} people with {hours} h per week of manual work and the estimate is {year} hours a year (≈ {value}). I want a diagnostic to measure it with real data.",
+      calc: "Hi Deiby, I used your calculator: we are {people} people with {hours} h per week of manual work. Today we pay ≈ {total} a year for it and could recover ≈ {value} ({year} hours). I want a diagnostic to measure it with real data.",
       comparar: "Hi Deiby, I saw the cost comparison on your page and I want a quote for my case.",
       cierre: 'Hi Deiby, I reached the end of your page and I want to start by understanding my operation with a diagnostic.'
     }
@@ -270,8 +270,8 @@ export const en = {
   },
 
   calc: {
-    "title": "How much time goes to manual work?",
-    "lead": "Enter your numbers for an estimate. The diagnostic replaces it with your company's real hours.",
+    "title": "How much extra do you pay each year for manual work?",
+    "lead": "Enter your numbers to see what manual work costs today and how much you could recover. It is an estimate; the diagnostic replaces it with your company's real hours.",
     "people": "People working on these processes",
     "hours": "Hours per week on manual tasks, per person",
     "hoursHint": "Re-entering data, building reports, fixing mistakes, hunting for files, asking for status. Reference: 9 hours.",
@@ -293,22 +293,26 @@ export const en = {
         "s": "65%"
       }
     ],
-    "rate": "Hourly cost of your team (US$)",
-    "rateHint": "Adjust it to your case. Reference: a skilled minimum-wage role in Costa Rica costs ≈ ₡2,800 per hour including employer social charges.",
-    "week": "hours per week",
-    "year": "hours per year",
-    "value": "per year in your team's time",
+    "rate": "Hourly cost of your team (₡)",
+    "rateHint": "Reference: a skilled minimum-wage role in Costa Rica costs ≈ ₡2,800 per hour including employer social charges. If your team earns more, raise it.",
+    "total": "you pay today each year for manual work",
+    "value": "extra per year you could recover",
+    "hoursOut": "hours recovered per year",
+    "weekOut": "per week",
     "note": "Illustrative estimate over 48 weeks a year. It is not a guarantee or a measured result: it changes from company to company, which is why we start with a diagnostic.",
     "cta": "I want to measure it with real data"
   },
   compare: {
     "title": "What each path usually costs",
-    "lead": "Public references from Costa Rica and well-known platforms, gathered here so you don't have to look everywhere. Checked in December 2026; confirm them at each link, prices change.",
+    "lead": "Public references from Costa Rica and well-known platforms, gathered here so you don't have to look everywhere. They all use the same example so you can compare.",
+    "example": "Example: a team of 5 people spending 9 hours a week on manual tasks (2,160 hours a year). Reference conversion: ₡500 per US$ 1, approximate. Checked in December 2026; prices change, confirm them at each link.",
     "rows": [
       {
         "t": "Staying with Excel and manual work",
-        "range": "≈ ₡2,800 per hour of work",
-        "d": "It never arrives as an invoice, but you pay it every month in hours. It is the cost of a skilled minimum-wage role plus employer charges (26.83%), over about 190 hours a month (our own calculation).",
+        "big": "₡6.0 million",
+        "sub": "a year in manual hours",
+        "extra": "2,160 hours × ₡2,800 per hour",
+        "d": "It never arrives as an invoice, but you pay it every month. ₡2,800 is the cost of one hour of a skilled minimum-wage role plus employer charges (26.83%), over about 190 hours a month (our own calculation).",
         "links": [
           {
             "l": "2026 minimum wage",
@@ -322,57 +326,31 @@ export const en = {
       },
       {
         "t": "Hiring a full-time developer",
-        "range": "≈ ₡3.7 million per month",
-        "d": "An average developer salary of ₡2.9 to ₡3 million, plus 26.83% charges. It is one person, with hiring time and time to learn your operation.",
+        "big": "₡19.2 million",
+        "sub": "a year",
+        "extra": "≈ ₡1.6 million a month with charges",
+        "d": "A mid-level developer earns US$ 2,000 to 2,500 a month; with 26.83% charges that is about ₡1.6 million. It is one person, with hiring time and time to learn your operation.",
         "links": [
           {
-            "l": "Developer salary (ERI)",
-            "h": "https://www.erieri.com/salary/job/development-engineer-software/costa-rica"
+            "l": "Developer salaries (Talently)",
+            "h": "https://talently.tech/herramientas/costa-rica/salario"
           },
           {
-            "l": "Developer salary (Salary Expert)",
-            "h": "https://www.salaryexpert.com/salary/job/applications-developer/costa-rica"
+            "l": "2026 employer charges (EY)",
+            "h": "https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261"
           }
         ]
       },
       {
         "t": "Agency or freelance developer per project",
-        "range": "US$ 25 to 99 per hour",
+        "big": "₡0.5 to ₡25+ million",
+        "sub": "one-time, depending on scope",
+        "extra": "rates of US$ 25 to 99 per hour",
         "d": "Listed Costa Rican firms publish rates of US$ 25–49 and US$ 50–99 per hour (larger ones charge more). Project minimums run from US$ 1,000 to over US$ 50,000.",
         "links": [
           {
             "l": "Directory of firms in Costa Rica (Clutch)",
             "h": "https://clutch.co/cr/developers"
-          }
-        ]
-      },
-      {
-        "t": "Off-the-shelf ERP (Odoo)",
-        "range": "from US$ 24.90 per user per month",
-        "d": "The license grows with every person who uses it. Partners charge implementation separately, with packages from US$ 5,000 to over US$ 50,000 depending on size.",
-        "links": [
-          {
-            "l": "Odoo pricing",
-            "h": "https://www.odoo.com/es_419/pricing"
-          },
-          {
-            "l": "Implementation cost (Ecosire)",
-            "h": "https://ecosire.com/es/blog/odoo-implementation-cost-breakdown-2026"
-          }
-        ]
-      },
-      {
-        "t": "Low-code platforms (Zoho Creator, Airtable, monday)",
-        "range": "US$ 8 to 24 per user per month",
-        "d": "A cheap start, but you adapt your process to the tool and pay for every user. Prices vary by source and plan.",
-        "links": [
-          {
-            "l": "Zoho Creator vs Airtable (G2)",
-            "h": "https://www.g2.com/compare/airtable-vs-zoho-creator"
-          },
-          {
-            "l": "Zoho Creator vs monday.com (Capterra)",
-            "h": "https://www.capterra.com/compare/147657-211755/monday-com-vs-Zoho-Creator"
           }
         ]
       }
