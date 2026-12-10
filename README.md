@@ -11,12 +11,13 @@ npm install
 npm run dev          # http://localhost:5173/  y  /en/
 npm run build        # genera dist/
 npm run preview      # sirve dist/ en http://localhost:4173
+npm run deploy       # construye y publica en la rama gh-pages
 node scripts/og.mjs  # regenera las imágenes Open Graph (requiere Chrome)
 ```
 
 ## Publicación
 
-Proyecto independiente del portafolio, en su propio subdominio: **https://servicios.deibyvargaschaves.com/** (repo propio en GitHub Pages; cada `git push` a `main` construye y despliega con `.github/workflows/pages.yml`). El subdominio se configura con `public/CNAME` y un registro DNS `CNAME servicios → deibyv30884.github.io`.
+Proyecto independiente del portafolio, en su propio subdominio: **https://servicios.deibyvargaschaves.com/** (repo propio en GitHub Pages: el código vive en `main` y el sitio construido en la rama `gh-pages`; para publicar corre `npm run deploy`). El subdominio se configura con `public/CNAME` y un registro DNS `CNAME servicios → deibyv30884.github.io`.
 
 | Página | Español | Inglés |
 |---|---|---|
