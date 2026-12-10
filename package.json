@@ -1,0 +1,19 @@
+{
+  "name": "servicios-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo": "^5.3.1"
+  }
+}
