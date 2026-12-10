@@ -139,6 +139,12 @@ export const es = {
     more: [
       {
         tag: 'En producción',
+        name: 'Libro de la Lengua',
+        d: 'Plataforma web de aprendizaje con cuentas de usuario, progreso diario, repaso programado, diccionario y asistente con IA, en español e inglés.',
+        caseId: 'libro'
+      },
+      {
+        tag: 'En producción',
         name: 'DS Virtual',
         d: 'Tienda en línea con más de 1,000 productos, más rápida y lista para cobrar con tarjeta.',
         logo: { file: 'logo-ds-virtual.webp', alt: 'Logo de DS Virtual' },
@@ -180,10 +186,28 @@ export const es = {
     next: 'Así empieza',
     others: 'Otros desarrollos',
     ctaPrice: `Empieza con un diagnóstico de 2 semanas por ${P.diag}. Si avanzamos, se descuenta.`,
-    ctaButton: 'Quiero algo así por WhatsApp'
+    ctaButton: 'Quiero algo así por WhatsApp',
+    visit: 'Ver el sitio en vivo'
   },
 
   cases: {
+    libro: {
+      title: 'Una plataforma de aprendizaje completa, en producción y en dos idiomas',
+      seo: 'Plataforma web de aprendizaje con cuentas de usuario, progreso, repaso programado, diccionario y asistente con IA, en español e inglés. Caso de Deiby Vargas.',
+      sub: 'Libro de la Lengua es una plataforma web para aprender español: cuentas de usuario, progreso diario, repaso programado y un asistente con IA.',
+      site: 'https://librodelalengua.deibyvargaschaves.com',
+      challenge: 'Construir una plataforma completa para aprender un idioma, pensada primero para el celular.',
+      did: 'Construí la plataforma de principio a fin: cuentas de usuario, mapa de misiones, repaso programado de frases y palabras, diccionario, seguimiento del progreso diario y un asistente con IA que responde dudas, en español e inglés.',
+      result: 'Está en producción, en su propio dominio, y cada persona avanza a su ritmo con su progreso guardado.',
+      gets: [
+        'Cuentas de usuario y progreso guardado por persona.',
+        'Repaso programado: el sistema recuerda a cada persona lo que le toca repasar.',
+        'Un asistente con IA que responde dudas con el contexto de lo que la persona está haciendo.',
+        'Todo en español e inglés, pensado primero para el celular.'
+      ],
+      cta: '¿Necesitas una plataforma con cuentas, seguimiento y repaso para tu equipo o tus clientes?',
+      msg: 'Hola Deiby, vi la plataforma Libro de la Lengua y quiero algo parecido para mi empresa.'
+    },
     coraje: {
       title: 'Un centro diurno que dejó el Excel y trabaja en un solo sistema',
       seo: 'Cómo un centro diurno pasó del Excel y el trabajo manual a un sistema moderno, con acceso para cada persona. Caso de Deiby Vargas, Costa Rica.',

@@ -310,8 +310,9 @@ export function renderCase(c, id) {
   const waUrl = (msg) => c.whatsapp.base + encodeURIComponent(msg);
   const btn = (label, cls = '') =>
     `<a class="btn ${cls}" href="${waUrl(K.msg)}" target="_blank" rel="noopener" data-wa="caso-${id}">${WA_ICON}<span>${esc(label)}</span></a>`;
-  const poster = u.root + media.base + media[id].poster;
-  const src = u.root + media.base + media[id].video;
+  const hasVideo = Boolean(media[id]);
+  const poster = hasVideo ? u.root + media.base + media[id].poster : '';
+  const src = hasVideo ? u.root + media.base + media[id].video : '';
   const others = Object.keys(c.cases)
     .filter((k) => k !== id)
     .map((k, i) => {
@@ -349,11 +350,11 @@ export function renderCase(c, id) {
       <h1 id="h1">${esc(K.title)}</h1>
       <p class="sub">${esc(K.sub)}</p>
       ${M.stat ? `<p class="stat"><b>${esc(M.stat.value)}</b> ${esc(M.stat.label)}</p>` : ''}
-      <div class="hero-cta">${btn(T.ctaButton)}</div>
+      <div class="hero-cta">${btn(T.ctaButton)}${K.site ? `<a class="link" href="${esc(K.site)}" target="_blank" rel="noopener">${esc(T.visit)}</a>` : ''}</div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="t-video">
+  ${hasVideo ? `<section class="sec" aria-labelledby="t-video">
     <div class="wrap sw">
       <h2 id="t-video" class="h2">${esc(T.watch)}</h2>
       <figure class="vid">
@@ -363,7 +364,7 @@ export function renderCase(c, id) {
         <noscript><video controls preload="none" poster="${poster}" src="${src}"></video></noscript>
       </figure>
     </div>
-  </section>
+  </section>` : ''}
 
   <section class="sec sec-paper2" aria-labelledby="t-story">
     <div class="wrap sw">

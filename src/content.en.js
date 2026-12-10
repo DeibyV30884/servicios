@@ -138,6 +138,12 @@ export const en = {
     more: [
       {
         tag: 'In production',
+        name: 'Libro de la Lengua',
+        d: 'Learning web platform with user accounts, daily progress, scheduled review, a dictionary and an AI assistant, in Spanish and English.',
+        caseId: 'libro'
+      },
+      {
+        tag: 'In production',
         name: 'DS Virtual',
         d: 'Online store with over 1,000 products, faster and ready to take card payments.',
         logo: { file: 'logo-ds-virtual.webp', alt: 'DS Virtual logo' },
@@ -179,10 +185,28 @@ export const en = {
     next: 'How it starts',
     others: 'More work',
     ctaPrice: `Start with a 2-week diagnostic for ${P.diag}. If we move forward, it is deducted.`,
-    ctaButton: 'I want something like this on WhatsApp'
+    ctaButton: 'I want something like this on WhatsApp',
+    visit: 'See the live site'
   },
 
   cases: {
+    libro: {
+      title: 'A complete learning platform, live and in two languages',
+      seo: 'Learning web platform with user accounts, progress, scheduled review, a dictionary and an AI assistant, in Spanish and English. Case by Deiby Vargas.',
+      sub: 'Libro de la Lengua is a web platform for learning Spanish: user accounts, daily progress, scheduled review and an AI assistant.',
+      site: 'https://librodelalengua.deibyvargaschaves.com',
+      challenge: 'Build a complete platform for learning a language, designed mobile-first.',
+      did: 'I built the platform end to end: user accounts, a mission map, scheduled review of phrases and words, a dictionary, daily progress tracking and an AI assistant that answers questions, in Spanish and English.',
+      result: 'It is live on its own domain, and each person moves at their own pace with their progress saved.',
+      gets: [
+        'User accounts and progress saved per person.',
+        'Scheduled review: the system reminds each person what to review.',
+        'An AI assistant that answers questions using the context of what the person is doing.',
+        'Everything in Spanish and English, designed mobile-first.'
+      ],
+      cta: 'Do you need a platform with accounts, tracking and review for your team or your customers?',
+      msg: 'Hi Deiby, I saw the Libro de la Lengua platform and I want something similar for my company.'
+    },
     coraje: {
       title: 'A day center that left Excel behind and now works in one system',
       seo: 'How a day center went from Excel and manual work to a modern system with access for every person. Case by Deiby Vargas, Costa Rica.',

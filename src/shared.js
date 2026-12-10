@@ -20,7 +20,8 @@ export const caseDirs = { es: 'casos', en: 'cases' };
 export const caseSlugs = {
   coraje: { es: 'coraje-esperanza', en: 'coraje-esperanza' },
   citas: { es: 'citas-medicas', en: 'medical-appointments' },
-  entregas: { es: 'entregas', en: 'delivery-platform' }
+  entregas: { es: 'entregas', en: 'delivery-platform' },
+  libro: { es: 'libro-de-la-lengua', en: 'libro-de-la-lengua' }
 };
 // Videos y pósters propios del proyecto (public/media/).
 export const media = {
