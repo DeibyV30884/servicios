@@ -286,7 +286,7 @@ export function renderPage(c) {
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>${esc(s.name)}</b><br>Costa Rica</p>
+    <p><b>${esc(s.name)}</b><br><a href="${esc(s.map)}" target="_blank" rel="noopener">${esc(s.place)}, Costa Rica</a></p>
     <ul>${footerLinks}</ul>
     <p class="small">© ${s.year} ${esc(s.name)}</p>
   </div>
@@ -408,7 +408,7 @@ export function renderCase(c, id) {
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>${esc(c.site.name)}</b><br>Costa Rica</p>
+    <p><b>${esc(c.site.name)}</b><br><a href="${esc(c.site.map)}" target="_blank" rel="noopener">${esc(c.site.place)}, Costa Rica</a></p>
     <ul><li><a href="mailto:${esc(c.site.email)}">${esc(c.site.email)}</a></li><li><a href="${esc(c.site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li></ul>
     <p class="small">© ${c.site.year} ${esc(c.site.name)}</p>
   </div>

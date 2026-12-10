@@ -10,6 +10,8 @@ export const shared = {
     year: 2026,
     // Proyecto independiente en su propio subdominio: español en la raíz, inglés bajo /en/
     origin: 'https://deibyvargaschaves.com/',
+    place: 'Zaragoza, Palmares, Alajuela',
+    map: 'https://www.google.com/maps?q=10.042409,-84.42225',
     paths: { es: 'es/servicios/', en: 'services/' }
   },
   whatsapp: { number: '50672267110', display: '+506 7226 7110', base: 'https://wa.me/50672267110?text=' }
