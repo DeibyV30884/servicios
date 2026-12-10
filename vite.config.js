@@ -14,7 +14,7 @@ const injectContent = {
   transformIndexHtml: {
     order: 'pre',
     handler(html, ctx) {
-      const lang = /^\/en\//.test(ctx.path || '') ? 'en' : 'es';
+      const lang = /\/services/.test(ctx.path || ctx.filename || '') ? 'en' : 'es';
       const where = ctx.path || ctx.filename || '';
       const m = where.match(/\/(?:casos|cases)\/([^/]+)/);
       const caseId = m && Object.keys(caseSlugs).find((k) => caseSlugs[k][lang] === m[1]);
@@ -40,31 +40,16 @@ const injectContent = {
   }
 };
 
-const inputs = { es: resolve('index.html'), en: resolve('en/index.html') };
+const inputs = { es: resolve('es/servicios/index.html'), en: resolve('services/index.html') };
 for (const lang of ['es', 'en']) {
   for (const id of Object.keys(caseSlugs)) {
     inputs[`${lang}-${id}`] = resolve(shared.site.paths[lang], caseDirs[lang], caseSlugs[id][lang], 'index.html');
   }
 }
 
-// sitemap.xml con todas las páginas (se genera al construir)
-const sitemap = {
-  name: 'sitemap',
-  generateBundle() {
-    const urls = [];
-    for (const lang of ['es', 'en']) {
-      const c = build(lang);
-      urls.push(c.site.origin + c.site.paths[lang]);
-      for (const id of Object.keys(caseSlugs)) urls.push(pageUrls({ ...c, lang }, id).self);
-    }
-    const body = urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n');
-    this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n` });
-  }
-};
-
 export default defineConfig({
   base: './', // rutas relativas: funciona en cualquier carpeta
-  plugins: [injectContent, sitemap],
+  plugins: [injectContent],
   build: {
     target: 'es2020',
     cssTarget: 'chrome90',

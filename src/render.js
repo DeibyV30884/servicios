@@ -29,10 +29,10 @@ export function pageUrls(c, caseId) {
   const L = c.lang;
   const other = L === 'es' ? 'en' : 'es';
   if (!caseId) {
-    const root = L === 'es' ? '' : '../';
+    const root = L === 'es' ? '../../' : '../';
     return { self: origin + paths[L], alt: origin + paths[other], altLang: other, root, altHref: root + paths[other], back: '' };
   }
-  const root = L === 'es' ? '../../' : '../../../';
+  const root = L === 'es' ? '../../../../' : '../../../';
   const tail = (lang) => `${paths[lang]}${caseDirs[lang]}/${caseSlugs[caseId][lang]}/`;
   return { self: origin + tail(L), alt: origin + tail(other), altLang: other, root, altHref: root + tail(other), back: '../../' };
 }
@@ -311,8 +311,8 @@ export function renderCase(c, id) {
   const btn = (label, cls = '') =>
     `<a class="btn ${cls}" href="${waUrl(K.msg)}" target="_blank" rel="noopener" data-wa="caso-${id}">${WA_ICON}<span>${esc(label)}</span></a>`;
   const hasVideo = Boolean(media[id]);
-  const poster = hasVideo ? u.root + media.base + media[id].poster : '';
-  const src = hasVideo ? u.root + media.base + media[id].video : '';
+  const poster = hasVideo ? media.base + media[id].poster : '';
+  const src = hasVideo ? media.base + media[id].video : '';
   const others = Object.keys(c.cases)
     .filter((k) => k !== id)
     .map((k, i) => {

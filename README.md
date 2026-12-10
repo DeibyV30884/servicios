@@ -8,25 +8,25 @@ Estilo: constructivismo (diagonales, bloques, Anton) combinado con rejilla suiza
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173/  y  /en/
+npm run dev          # http://localhost:5173/es/servicios/  y  /services/
 npm run build        # genera dist/
 npm run preview      # sirve dist/ en http://localhost:4173
-npm run deploy       # construye y publica en la rama gh-pages
 node scripts/og.mjs  # regenera las imágenes Open Graph (requiere Chrome)
 ```
 
 ## Publicación
 
-Proyecto independiente del portafolio, en su propio subdominio: **https://servicios.deibyvargaschaves.com/** (repo propio en GitHub Pages: el código vive en `main` y el sitio construido en la rama `gh-pages`; para publicar corre `npm run deploy`). El subdominio se configura con `public/CNAME` y un registro DNS `CNAME servicios → deibyv30884.github.io`.
+Vive dentro del repo del portafolio (mismo dominio), en rutas que no chocan con sus páginas `/es/proyectos/*.html`:
 
 | Página | Español | Inglés |
 |---|---|---|
-| Landing | `/` | `/en/` |
-| Coraje y Esperanza | `/casos/coraje-esperanza/` | `/en/cases/coraje-esperanza/` |
-| Citas médicas | `/casos/citas-medicas/` | `/en/cases/medical-appointments/` |
-| Entregas | `/casos/entregas/` | `/en/cases/delivery-platform/` |
+| Landing | `/es/servicios/` | `/services/` |
+| Coraje y Esperanza | `/es/servicios/casos/coraje-esperanza/` | `/services/cases/coraje-esperanza/` |
+| Citas médicas | `/es/servicios/casos/citas-medicas/` | `/services/cases/medical-appointments/` |
+| Entregas | `/es/servicios/casos/entregas/` | `/services/cases/delivery-platform/` |
+| Libro de la Lengua | `/es/servicios/casos/libro-de-la-lengua/` | `/services/cases/libro-de-la-lengua/` |
 
-Videos y logos están en `public/` (sin depender del portafolio). Para cambiar de dominio o subcarpeta: `src/shared.js` (`site.origin`, `site.paths`) y `public/CNAME`.
+Para publicar: `npm run build`, copiar el contenido de `dist/` a la raíz de `~/portfolio` (no pisa nada del portafolio), correr `node tools/build.mjs` allí (actualiza el sitemap) y hacer push a `main`. Los videos se muestran desde `https://deibyvargaschaves.com/assets/`.
 
 ## Cómo editar
 

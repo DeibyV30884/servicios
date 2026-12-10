@@ -9,8 +9,8 @@ export const shared = {
     portfolio: 'https://deibyvargaschaves.com',
     year: 2026,
     // Proyecto independiente en su propio subdominio: español en la raíz, inglés bajo /en/
-    origin: 'https://servicios.deibyvargaschaves.com/',
-    paths: { es: '', en: 'en/' }
+    origin: 'https://deibyvargaschaves.com/',
+    paths: { es: 'es/servicios/', en: 'services/' }
   },
   whatsapp: { number: '50672267110', display: '+506 7226 7110', base: 'https://wa.me/50672267110?text=' }
 };
@@ -25,7 +25,7 @@ export const caseSlugs = {
 };
 // Videos y pósters propios del proyecto (public/media/).
 export const media = {
-  base: 'media/',
+  base: 'https://deibyvargaschaves.com/assets/',
   coraje: { video: 'coraje-esperanza-demo.mp4', poster: 'coraje-esperanza-poster.jpg' },
   citas: { video: 'citas-demo.mp4', poster: 'citas-poster.jpg' },
   entregas: { video: 'entregas-demo.mp4', poster: 'entregas-poster.jpg' }
