@@ -39,6 +39,10 @@ export function pageUrls(c, caseId) {
 
 const caseHref = (c, id) => `${caseDirs[c.lang]}/${caseSlugs[id][c.lang]}/`;
 
+const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+const hrs = (n) => (Math.round(n * 10) / 10).toLocaleString('en-US');
+const CALC_DEF = { people: 5, hours: 9, cut: 50, rate: 7, weeks: 48 };
+
 export function renderPage(c) {
   const u = pageUrls(c);
   const wa = (key) => c.whatsapp.base + encodeURIComponent(c.whatsapp.messages[key] || c.whatsapp.messages.default);
@@ -103,6 +107,23 @@ export function renderPage(c) {
         : `<a class="link" href="${esc(p.href)}" target="_blank" rel="noopener">${esc(c.ui.site)}<span class="sr"> — ${esc(p.name)}</span></a>`;
       return `<li class="proj" data-r="tile" style="--i:${i};--fx:${i % 2 ? 40 : -40}px;--fy:40px"><p class="tag">${esc(p.tag)}</p>${logo}<h3>${esc(p.name)}</h3><p>${esc(p.d)}</p>${stat}${link}</li>`;
     })
+    .join('');
+
+  const K = c.calc;
+  const D = CALC_DEF;
+  const wkSaved = D.people * D.hours * (D.cut / 100);
+  const yrSaved = wkSaved * D.weeks;
+  const calcMsg = (c.whatsapp.messages.calc || '')
+    .replace('{people}', D.people).replace('{hours}', D.hours).replace('{year}', hrs(yrSaved)).replace('{value}', money(yrSaved * D.rate));
+  const cutOpts = K.cutOpts
+    .map((o) => `<label class="opt"><input type="radio" name="cut" value="${o.v}"${o.v === D.cut ? ' checked' : ''}><span><b>${esc(o.t)}</b> ${esc(o.s)}</span></label>`)
+    .join('');
+  const cmpRows = c.compare.rows
+    .map(
+      (r, i) => `<li data-r="side" style="--i:${i}"><h3>${esc(r.t)}</h3><p class="cmp-range">${esc(r.range)}</p><p>${esc(r.d)}</p><p class="cmp-links">${r.links
+        .map((l) => `<a class="link" href="${esc(l.h)}" target="_blank" rel="noopener">${esc(l.l)}</a>`)
+        .join('')}</p></li>`
+    )
     .join('');
 
   const why = c.why.items
@@ -241,6 +262,39 @@ export function renderPage(c) {
     <div class="wrap sw">
       <h2 id="t-why" class="h2">${esc(c.why.title)}</h2>
       <ul class="rows rows-red">${why}</ul>
+    </div>
+  </section>
+
+  <section id="calculo" class="sec sec-paper2" aria-labelledby="t-calc">
+    <div class="wrap sw">
+      <h2 id="t-calc" class="h2">${esc(K.title)}</h2>
+      <form id="calc" class="calc" novalidate data-base="${esc(c.whatsapp.base)}" data-msg="${esc(c.whatsapp.messages.calc)}" data-weeks="${D.weeks}">
+        <p class="lead">${esc(K.lead)}</p>
+        <div class="calc-grid">
+          <label class="fld"><span>${esc(K.people)}</span><input name="people" type="number" inputmode="numeric" min="1" max="500" value="${D.people}"></label>
+          <label class="fld"><span>${esc(K.hours)}</span><input name="hours" type="number" inputmode="decimal" min="0.5" max="40" step="0.5" value="${D.hours}"><small>${esc(K.hoursHint)}</small></label>
+          <label class="fld"><span>${esc(K.rate)}</span><input name="rate" type="number" inputmode="decimal" min="1" max="200" step="0.5" value="${D.rate}"><small>${esc(K.rateHint)}</small></label>
+          <fieldset class="fld"><legend>${esc(K.cut)}</legend><div class="opts">${cutOpts}</div></fieldset>
+        </div>
+        <div class="calc-out" role="group" aria-live="polite">
+          <p><b id="o-week">${hrs(wkSaved)}</b> ${esc(K.week)}</p>
+          <p><b id="o-year">${hrs(yrSaved)}</b> ${esc(K.year)}</p>
+          <p><b id="o-value">${money(yrSaved * D.rate)}</b> ${esc(K.value)}</p>
+        </div>
+        <p class="small">${esc(K.note)}</p>
+        <a id="calc-cta" class="btn btn-red" href="${c.whatsapp.base}${encodeURIComponent(calcMsg)}" target="_blank" rel="noopener" data-wa="calculo">${WA_ICON}<span>${esc(K.cta)}</span></a>
+      </form>
+    </div>
+  </section>
+
+  <section id="comparar" class="sec" aria-labelledby="t-cmp">
+    <div class="wrap sw">
+      <h2 id="t-cmp" class="h2">${esc(c.compare.title)}</h2>
+      <div>
+        <p class="lead">${esc(c.compare.lead)}</p>
+        <ul class="rows rows-red cmp">${cmpRows}</ul>
+        <div class="midcta" data-r="side">${btn('comparar', c.compare.cta, 'btn-red')}</div>
+      </div>
     </div>
   </section>
 

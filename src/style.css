@@ -436,3 +436,28 @@ main { overflow-x: clip; }
 .case-hero .shapes { opacity: 0.4; }
 .case-hero .hero-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .case-hero .hero-cta .btn { align-self: stretch; }
+
+/* ---------- Calculadora y comparación de costos ---------- */
+.calc { display: grid; gap: 22px; max-width: 720px; }
+.calc-grid { display: grid; gap: 18px; }
+.fld { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.fld > span, .fld > legend { font-weight: 700; padding: 0; }
+.fld small { color: var(--stone-ink); font-size: 0.9rem; line-height: 1.35; }
+.fld input[type='number'] { font: inherit; font-weight: 700; color: var(--black); background: var(--paper); border: 4px solid var(--black); border-radius: 0; min-height: 52px; padding: 0 14px; width: 100%; }
+.opts { display: grid; gap: 8px; }
+.opt { position: relative; display: block; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt span { display: flex; justify-content: space-between; gap: 12px; align-items: center; min-height: 52px; padding: 0 14px; border: 4px solid var(--black); background: var(--paper); font-weight: 400; }
+.opt input:checked + span { background: var(--block); color: var(--on-block); }
+.opt input:focus-visible + span { outline: 4px solid var(--accent-ink); outline-offset: 3px; }
+.calc-out { background: var(--block); color: var(--on-block); padding: 22px 20px; display: grid; gap: 10px; border-top: 8px solid var(--accent); }
+.calc-out p { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.calc-out b { font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1; color: var(--on-block); }
+.calc-out p:last-child b { color: #ff7a82; }
+.cmp { margin-top: 18px; }
+.cmp-range { font-family: var(--display); font-size: 1.7rem; line-height: 1.1; color: var(--accent-ink); margin: 4px 0 6px; text-transform: uppercase; }
+.cmp-links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+@media (min-width: 900px) { .cmp.rows { grid-template-columns: 1fr; } .calc-grid { grid-template-columns: 1fr 1fr; } }
+
+.fld { align-content: start; }
+.calc-grid { align-items: start; }
